@@ -7,10 +7,10 @@ dist/
 build/
 .DS_Store
 Thumbs.db
-consultation-brief.md
-consultation-brief.html
-consultation-brief.pdf
-consultation-brief.docx
-structured-history.json
+/consultation-brief.md
+/consultation-brief.html
+/consultation-brief.pdf
+/consultation-brief.docx
+/structured-history.json
 *.tmp
 *.log

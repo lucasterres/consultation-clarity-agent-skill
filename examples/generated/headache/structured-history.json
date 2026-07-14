@@ -1,0 +1,185 @@
+{
+  "schema_version": "0.1.0",
+  "meta": {
+    "title": "Patient Consultation Brief",
+    "generated_at": "2026-07-13T10:30:00+01:00",
+    "interview_language": "en",
+    "report_language": "en",
+    "confirmation_status": "confirmed_by_user",
+    "clinician_review_status": "not_recorded",
+    "intended_clinician": "Primary care clinician",
+    "intended_specialty": null,
+    "direct_identifiers_included": false,
+    "synthetic_example": true
+  },
+  "chief_concern": "Recurring headaches for approximately three years, with a recent episode lasting longer than usual.",
+  "patient_goal": "Explain the recurring pattern and ask what information would be useful to track.",
+  "executive_summary": "In this synthetic case, the patient reports recurring pressure-like headaches for approximately three years, often after prolonged screen work, reduced sleep, or missed meals. The most recent episode lasted about two days and reduced concentration before resolving. A 2025 eye examination is recalled as not identifying a clear visual cause, but no written report was supplied. The patient wants the recurring pattern assessed and wants to know what to record during future episodes.",
+  "current_episode": {
+    "onset": "1 May 2026, gradually during a long day of screen use",
+    "progression": "Increased over several hours, persisted into the next day, then improved",
+    "location": "Forehead and behind both eyes",
+    "description": "Pressure-like discomfort with light sensitivity",
+    "duration": "Approximately two days",
+    "current_status": "Resolved by the time of this synthetic report",
+    "source_type": "patient_reported",
+    "verification_status": "confirmed_by_user"
+  },
+  "timeline": [
+    {
+      "date_iso": null,
+      "date_display": "Around 2023",
+      "approximate": true,
+      "event": "Recurring headaches began, initially a few times per year.",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user"
+    },
+    {
+      "date_iso": "2026-05-01",
+      "date_display": "1 May 2026",
+      "approximate": false,
+      "event": "A longer-than-usual episode began during a long workday.",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user"
+    },
+    {
+      "date_iso": "2026-05-03",
+      "date_display": "3 May 2026",
+      "approximate": false,
+      "event": "Symptoms had substantially improved.",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user"
+    }
+  ],
+  "symptoms": [
+    {
+      "description": "Pressure-like headache around the forehead and behind both eyes.",
+      "location": "Forehead and behind both eyes",
+      "side": "both",
+      "severity": "Moderate; interfered with concentration",
+      "pattern": "episodic",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user"
+    },
+    {
+      "description": "Light sensitivity during some episodes.",
+      "location": null,
+      "side": null,
+      "severity": null,
+      "pattern": "associated symptom",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user"
+    }
+  ],
+  "functional_impact": [
+    "Reduced concentration during screen work.",
+    "Needed additional breaks.",
+    "Latest episode disrupted normal activity for approximately two days."
+  ],
+  "triggers": [
+    "Prolonged screen use.",
+    "Reduced sleep.",
+    "Missed meals."
+  ],
+  "relieving_factors": [
+    "Rest in a darker room.",
+    "Hydration and food after a missed meal.",
+    "A break from screens."
+  ],
+  "medications": [
+    {
+      "name": "Paracetamol / acetaminophen",
+      "strength_as_reported": "500 mg",
+      "reported_use": "One tablet on some headache days",
+      "duration": "Intermittent",
+      "reported_effect": "Usually reduces discomfort",
+      "reported_adverse_effects": null,
+      "verification_note": "Packaging not supplied",
+      "verification_status": "reported_not_verified",
+      "source_type": "patient_reported"
+    }
+  ],
+  "tests_and_consultations": [
+    {
+      "statement": "The patient recalls a 2025 eye examination that did not identify a clear visual cause; the written report was not supplied.",
+      "source_type": "patient_reported",
+      "verification_status": "reported_not_verified",
+      "source_reference": null,
+      "confidence": "medium"
+    }
+  ],
+  "clinician_confirmed_information": [],
+  "relevant_background": [
+    {
+      "statement": "The patient reports no clinician-confirmed headache diagnosis.",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user",
+      "source_reference": null,
+      "confidence": "high"
+    }
+  ],
+  "documents": [],
+  "images": [],
+  "warning_signs": {
+    "reported": [],
+    "explicitly_denied": [
+      "Sudden thunderclap onset",
+      "New one-sided weakness",
+      "New speech difficulty",
+      "Loss of consciousness"
+    ],
+    "not_assessed": [
+      "This synthetic example is not a complete emergency assessment."
+    ],
+    "action_taken": null
+  },
+  "contradictions_to_confirm": [],
+  "unverified_information": [
+    "The written eye examination report was not supplied.",
+    "Medication packaging was not supplied."
+  ],
+  "missing_information": [
+    "No consistent symptom diary is available."
+  ],
+  "patient_priorities": [
+    "Have the recurring pattern assessed.",
+    "Learn what information to record during future episodes."
+  ],
+  "questions_for_clinician": [
+    "Which features of this pattern are most important to assess?",
+    "Would a symptom diary be useful, and which fields should it include?",
+    "Which changes would warrant earlier or urgent assessment?"
+  ],
+  "items_to_bring": [
+    "Any available eye examination report",
+    "Medication packaging if current use needs verification"
+  ],
+  "provenance": [
+    {
+      "statement": "Headaches have recurred for approximately three years.",
+      "source_type": "patient_reported",
+      "verification_status": "confirmed_by_user",
+      "source_reference": null,
+      "confidence": "high"
+    },
+    {
+      "statement": "The report organizes the pattern for clinical discussion without identifying a cause.",
+      "source_type": "ai_organized",
+      "verification_status": "inferred_for_discussion",
+      "source_reference": null,
+      "confidence": "high"
+    }
+  ],
+  "section_confirmations": {
+    "timeline": "confirmed_by_user",
+    "medications": "confirmed_by_user",
+    "warning_signs": "confirmed_by_user"
+  },
+  "change_log": [
+    {
+      "date": "2026-07-13",
+      "change": "Initial synthetic example created and confirmed for demonstration.",
+      "source_type": "ai_organized"
+    }
+  ]
+}
