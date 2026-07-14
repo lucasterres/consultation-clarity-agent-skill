@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "consultation-clarity-tools"
-version = "0.1.0"
-description = "Local validation, privacy, image, PDF, and DOCX tools for Consultation Clarity"
+version = "0.2.0"
+description = "Local validation, privacy, provider-option, image, PDF, and DOCX tools for Consultation Clarity"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "Apache-2.0"}

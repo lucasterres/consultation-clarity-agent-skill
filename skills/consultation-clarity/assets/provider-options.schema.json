@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucasterres/consultation-clarity-agent-skill/blob/main/skills/consultation-clarity/assets/provider-options.schema.json",
+  "title": "Consultation Clarity Nearby Provider Options",
+  "description": "A time-sensitive, consent-based provider search record kept separate from the permanent medical history by default.",
+  "type": "object",
+  "required": ["schema_version", "provider_search"],
+  "properties": {
+    "schema_version": {"const": "0.2.0"},
+    "provider_search": {"$ref": "#/$defs/providerSearch"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "providerSearch": {
+      "type": "object",
+      "required": [
+        "requested",
+        "consent_to_search",
+        "searched_at",
+        "search_language",
+        "location",
+        "requested_specialties",
+        "preferences",
+        "results"
+      ],
+      "properties": {
+        "requested": {"const": true},
+        "consent_to_search": {"const": true},
+        "searched_at": {"type": "string", "format": "date-time"},
+        "search_language": {"type": "string", "minLength": 2},
+        "country": {"type": ["string", "null"]},
+        "location": {"$ref": "#/$defs/location"},
+        "requested_specialties": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "preferences": {"type": "object", "additionalProperties": true},
+        "preferences_summary": {
+          "type": ["string", "null"],
+          "description": "Optional localized, human-readable summary of selected preferences."
+        },
+        "ranking_method": {
+          "type": "string",
+          "description": "Plain-language explanation of the comparison factors; never a hidden clinical-quality score."
+        },
+        "display_labels": {
+          "type": "object",
+          "description": "Optional translated presentation labels supplied by the runtime for languages not bundled by the renderer.",
+          "additionalProperties": {"type": "string"}
+        },
+        "call_script": {"type": ["string", "null"]},
+        "disclaimer": {
+          "type": ["string", "null"],
+          "description": "Optional faithful translation of the standard provider non-endorsement disclaimer."
+        },
+        "freshness_note": {
+          "type": ["string", "null"],
+          "description": "Optional localized reminder to confirm time-sensitive provider information."
+        },
+        "results": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {"$ref": "#/$defs/provider"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "location": {
+      "type": "object",
+      "required": ["type", "display_value", "precise_coordinates_stored"],
+      "properties": {
+        "type": {
+          "enum": [
+            "city_or_postal_code",
+            "city",
+            "municipality",
+            "neighbourhood",
+            "postal_code",
+            "approximate_location",
+            "device_location"
+          ]
+        },
+        "display_value": {"type": "string", "minLength": 1},
+        "precise_coordinates_stored": {"const": false},
+        "distance_is_approximate": {"type": "boolean", "default": true}
+      },
+      "additionalProperties": false
+    },
+    "provider": {
+      "type": "object",
+      "required": [
+        "id",
+        "profession",
+        "specialty",
+        "address",
+        "match_reasons",
+        "verification_status",
+        "sources",
+        "checked_at",
+        "data_warnings"
+      ],
+      "anyOf": [
+        {"required": ["provider_name"]},
+        {"required": ["clinic_name"]}
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^provider-[A-Za-z0-9_-]+$"},
+        "provider_name": {"type": ["string", "null"]},
+        "clinic_name": {"type": ["string", "null"]},
+        "profession": {"type": "string", "minLength": 1},
+        "specialty": {"type": "string", "minLength": 1},
+        "address": {"$ref": "#/$defs/address"},
+        "distance": {"anyOf": [{"$ref": "#/$defs/distance"}, {"type": "null"}]},
+        "travel_time": {"anyOf": [{"$ref": "#/$defs/travelTime"}, {"type": "null"}]},
+        "telephone": {"anyOf": [{"$ref": "#/$defs/telephone"}, {"type": "null"}]},
+        "website": {"type": ["string", "null"], "format": "uri"},
+        "booking_url": {"type": ["string", "null"], "format": "uri"},
+        "directions_url": {"type": ["string", "null"], "format": "uri"},
+        "opening_hours": {"type": "array", "items": {"type": "string"}},
+        "languages": {"type": "array", "items": {"type": "string"}},
+        "insurance": {"type": "array", "items": {"type": "string"}},
+        "accessibility": {"type": "array", "items": {"type": "string"}},
+        "registration": {"$ref": "#/$defs/registration"},
+        "match_reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "ranking_explanation": {"type": "array", "items": {"type": "string"}},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"},
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/source"}
+        },
+        "checked_at": {"type": "string", "format": "date-time"},
+        "sponsored": {"type": "boolean", "default": false},
+        "sponsorship_label": {"type": ["string", "null"]},
+        "data_warnings": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"sponsored": {"const": true}}, "required": ["sponsored"]},
+          "then": {"required": ["sponsorship_label"], "properties": {"sponsorship_label": {"type": "string", "minLength": 1}}}
+        }
+      ],
+      "additionalProperties": true
+    },
+    "address": {
+      "type": "object",
+      "required": ["display_address"],
+      "properties": {
+        "display_address": {"type": ["string", "null"]},
+        "latitude": {"type": ["number", "null"], "minimum": -90, "maximum": 90},
+        "longitude": {"type": ["number", "null"], "minimum": -180, "maximum": 180},
+        "source_type": {"$ref": "#/$defs/sourceType"}
+      },
+      "additionalProperties": false
+    },
+    "distance": {
+      "type": "object",
+      "required": ["value", "unit", "estimated"],
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"enum": ["km", "mi"]},
+        "estimated": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "travelTime": {
+      "type": "object",
+      "required": ["value", "unit", "mode", "estimated"],
+      "properties": {
+        "value": {"type": "number", "minimum": 0},
+        "unit": {"enum": ["minutes", "hours"]},
+        "mode": {"enum": ["car", "walking", "public_transport", "cycling", "unknown"]},
+        "estimated": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "telephone": {
+      "type": "object",
+      "required": ["display"],
+      "properties": {
+        "display": {"type": "string", "minLength": 1},
+        "international": {"type": ["string", "null"], "pattern": "^\\+[0-9]{6,15}$"},
+        "call_uri": {"type": ["string", "null"], "pattern": "^tel:\\+[0-9]{6,15}(;ext=[0-9]+)?$"},
+        "extension": {"type": ["string", "null"]},
+        "source_type": {"$ref": "#/$defs/sourceType"}
+      },
+      "additionalProperties": false
+    },
+    "registration": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "enum": ["verified_in_professional_registry", "not_checked", "not_available", "not_fully_verified"]
+        },
+        "registry_name": {"type": ["string", "null"]},
+        "registry_reference": {"type": ["string", "null"]},
+        "checked_at": {"type": ["string", "null"], "format": "date-time"}
+      },
+      "additionalProperties": false
+    },
+    "verificationStatus": {
+      "enum": [
+        "verified_on_official_site",
+        "verified_in_professional_registry",
+        "verified_across_multiple_sources",
+        "business_listing_only",
+        "conflicting_information",
+        "not_fully_verified"
+      ]
+    },
+    "sourceType": {
+      "enum": [
+        "official_registry",
+        "official_clinic_or_hospital",
+        "official_health_service",
+        "official_insurer",
+        "professional_association",
+        "healthcare_appointment_platform",
+        "business_or_maps_listing",
+        "other_public_source"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": ["source_name", "source_url", "source_type", "checked_at"],
+      "properties": {
+        "source_name": {"type": "string", "minLength": 1},
+        "source_url": {"type": "string", "format": "uri"},
+        "source_type": {"$ref": "#/$defs/sourceType"},
+        "checked_at": {"type": "string", "format": "date-time"},
+        "sponsored": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": false
+    }
+  }
+}

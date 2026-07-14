@@ -1,0 +1,53 @@
+@page {
+  size: A4;
+  margin: 18mm 16mm 18mm;
+  @bottom-left { content: "Consultation Clarity · provider options"; color: #526476; font-size: 8pt; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); color: #526476; font-size: 8pt; }
+}
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 28px;
+  background: #ffffff;
+  color: #172b3a;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+h1 { margin: 0 0 8px; color: #123449; font-size: 25pt; line-height: 1.08; }
+h2 { margin: 24px 0 10px; color: #123449; font-size: 16pt; }
+a { color: #006b70; overflow-wrap: anywhere; }
+.eyebrow { color: #08777b; font-size: 9pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.summary-item { border: 1px solid #c8d7de; border-radius: 7px; padding: 10px 12px; }
+.summary-item strong { display: block; color: #526476; font-size: 8.5pt; text-transform: uppercase; }
+.notice { border-left: 4px solid #08777b; background: #f1f7f7; padding: 10px 12px; margin: 14px 0; }
+.provider-card { break-inside: avoid; border: 1px solid #bccdd5; border-radius: 9px; margin: 0 0 14px; padding: 14px 16px; }
+.provider-card h2 { margin: 0 0 3px; font-size: 15pt; }
+.provider-card .specialty { color: #08777b; font-weight: 650; margin-bottom: 9px; }
+.provider-card dl { display: grid; grid-template-columns: 118px 1fr; gap: 5px 10px; margin: 8px 0; }
+.provider-card dt { color: #526476; font-weight: 700; }
+.provider-card dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0; }
+.actions a { border: 1px solid #08777b; border-radius: 5px; padding: 5px 9px; text-decoration: none; }
+.status { display: inline-block; border: 1px solid #94abb5; border-radius: 999px; padding: 2px 8px; font-size: 8.5pt; }
+.sponsored { color: #7a4c00; font-weight: 700; }
+.warnings { color: #6c3d00; }
+.sources { font-size: 9pt; }
+.footer-note { border-top: 1px solid #c8d7de; color: #526476; font-size: 9pt; margin-top: 24px; padding-top: 12px; }
+[dir="rtl"] .notice { border-left: 0; border-right: 4px solid #08777b; }
+[dir="rtl"] .provider-card dl { grid-template-columns: 1fr 118px; }
+
+@media print {
+  body { max-width: none; padding: 0; }
+  a { color: #172b3a; text-decoration: none; }
+}
+
+@media (max-width: 620px) {
+  body { padding: 18px; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .provider-card dl { grid-template-columns: 1fr; }
+}

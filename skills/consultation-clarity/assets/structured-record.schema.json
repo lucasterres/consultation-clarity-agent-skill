@@ -52,6 +52,17 @@
       "type": "object",
       "additionalProperties": {"enum": ["confirmed_by_user", "partially_confirmed", "not_confirmed"]}
     },
+    "provider_search": {
+      "type": "object",
+      "description": "Optional time-sensitive provider-search metadata. Keep this out of the permanent medical history and consultation brief by default; validate/export complete results separately with provider-options.schema.json.",
+      "required": ["requested", "consent_to_search"],
+      "properties": {
+        "requested": {"type": "boolean"},
+        "consent_to_search": {"type": "boolean"},
+        "separate_output_file": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
     "change_log": {"type": "array", "items": {"$ref": "#/$defs/changeLogItem"}}
   },
   "$defs": {

@@ -1,6 +1,6 @@
 interface:
   display_name: "Consultation Clarity"
-  short_description: "Turn complex health stories into clear briefs"
-  default_prompt: "Use $consultation-clarity to organize my health history into a concise consultation brief."
+  short_description: "Prepare clear briefs and nearby care options"
+  default_prompt: "Use $consultation-clarity to organize my health history into a concise consultation brief, then offer the optional consent-based nearby professional finder."
 policy:
   allow_implicit_invocation: true

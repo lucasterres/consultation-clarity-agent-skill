@@ -1,6 +1,6 @@
 ---
 name: consultation-clarity
-description: Create multilingual, provenance-aware consultation briefs from complex health narratives, chats, documents, or patient-provided photographs. Use for guided pre-appointment intake, transforming notes into a clinician-readable history, updating a longitudinal record, appointment preparation, or a concise emergency handoff. Preserve uncertainty, interrupt for urgent warning signs, require user verification, and never diagnose, prescribe, or claim medical review.
+description: Create multilingual, provenance-aware consultation briefs from complex health narratives, chats, documents, or patient-provided photographs, and optionally help users find nearby healthcare professionals after consent. Use for guided intake, transforming or updating a history, appointment preparation, emergency handoff, or an explicit doctor, clinic, specialist, or health-service search. Preserve uncertainty, interrupt for urgent warning signs, require user verification, minimize location data, and never diagnose, prescribe, endorse providers, or claim medical review.
 ---
 
 # Consultation Clarity
@@ -64,6 +64,14 @@ python scripts/render_report.py structured-history.json --output-dir report --pd
 
 Do not claim success for a format that was not created. Do not silently overwrite files. Do not include the full transcript unless separately requested.
 
+## Optional nearby professional finder
+
+After a confirmed summary, report, or appointment-preparation output, offer once in the user's language: “Your consultation brief is ready. Would you like me to find relevant healthcare professionals near you?” Also respond when the user explicitly asks for a professional or service. Do not search without affirmative consent, and never delay urgent guidance for routine provider search.
+
+Read [provider-search.md](references/provider-search.md) before searching. Confirm the specialty, request only an approximate location or separately permitted device location, and collect only useful practical preferences. Send no medical history, report content, medications, documents, photographs, identifiers, or exact home address in a search query. Use host-provided search/maps/browser tools, verify through official sources where possible, explain ranking, and never call anyone the objectively “best” professional. If live search is unavailable, do not fabricate listings; provide minimal manual search terms instead.
+
+Keep time-sensitive results separate by default. When requested, validate [provider-options.schema.json](assets/provider-options.schema.json) and generate `nearby-provider-options.json`, `.md`, `.html`, `.pdf`, and `.docx` with visible phone numbers, actions, sources, timestamps, verification labels, and the non-endorsement disclaimer.
+
 ## Completion check
 
-Confirm that the result is concise, faithful, provenance-aware, visibly marked with confirmation and clinician-review status, free of medication recommendations and diagnostic claims, written in the requested report language, and accompanied by the safety disclaimer.
+Confirm that the result is concise, faithful, provenance-aware, visibly marked with confirmation and clinician-review status, free of medication recommendations and diagnostic claims, written in the requested report language, and accompanied by the safety disclaimer. If provider search was requested, also confirm consent, minimal location use, source/timestamp coverage, explicit uncertainty, separate storage, and absence of endorsement claims.

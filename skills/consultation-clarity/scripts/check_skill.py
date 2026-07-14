@@ -12,9 +12,10 @@ REQUIRED_REFERENCES = {
     "interview-workflow.md", "safety-and-boundaries.md", "red-flags.md",
     "multilingual-behavior.md", "provenance-model.md", "report-writing.md",
     "document-handling.md", "image-handling.md", "sources.md",
+    "provider-search.md",
 }
-REQUIRED_ASSETS = {"report-template.html", "report-template.md", "report-style.css", "structured-record.schema.json"}
-REQUIRED_SCRIPTS = {"check_skill.py", "validate_record.py", "anonymize_record.py", "prepare_images.py", "render_report.py"}
+REQUIRED_ASSETS = {"report-template.html", "report-template.md", "report-style.css", "structured-record.schema.json", "provider-options.schema.json", "provider-style.css"}
+REQUIRED_SCRIPTS = {"check_skill.py", "validate_record.py", "anonymize_record.py", "prepare_images.py", "render_report.py", "provider_finder.py", "render_provider_options.py"}
 PLACEHOLDERS = ("YOUR-" + "USER", "YOUR-" + "USERNAME", "EXAMPLE-" + "OWNER", "TO" + "DO:", "T" + "BD")
 DISCLAIMER_TERMS = ("not a diagnostic", "not a healthcare professional", "never diagnose", "never prescribe")
 
