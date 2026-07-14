@@ -2,13 +2,19 @@
 
 ## 0.2
 
-- Additional synthetic evaluation cases.
-- Improved right-to-left language testing.
-- Better document provenance references.
-- Accessibility review of HTML output.
-- Experimental FHIR-compatible export.
+- Optional consent-based nearby healthcare professional finder. Completed in v0.2.0.
+- Separate provider-option exports and call-ready contact actions. Completed in v0.2.0.
+- Improved right-to-left provider-result testing. Completed in v0.2.0.
 
 ## 0.3
+
+- Additional synthetic evaluation cases.
+- Better document provenance references.
+- Accessibility review of consultation and provider HTML output.
+- Country-specific provider-registry source guides maintained separately from the runtime workflow.
+- Experimental FHIR-compatible export.
+
+## 0.4
 
 - Clinician review workflow with explicit reviewer identity and date.
 - Versioned report corrections.

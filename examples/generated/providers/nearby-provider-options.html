@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-PT" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Opções de Profissionais de Saúde Próximos</title><style>@page {
+  size: A4;
+  margin: 18mm 16mm 18mm;
+  @bottom-left { content: "Consultation Clarity · provider options"; color: #526476; font-size: 8pt; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); color: #526476; font-size: 8pt; }
+}
+
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 860px;
+  padding: 28px;
+  background: #ffffff;
+  color: #172b3a;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+}
+h1 { margin: 0 0 8px; color: #123449; font-size: 25pt; line-height: 1.08; }
+h2 { margin: 24px 0 10px; color: #123449; font-size: 16pt; }
+a { color: #006b70; overflow-wrap: anywhere; }
+.eyebrow { color: #08777b; font-size: 9pt; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 18px 0; }
+.summary-item { border: 1px solid #c8d7de; border-radius: 7px; padding: 10px 12px; }
+.summary-item strong { display: block; color: #526476; font-size: 8.5pt; text-transform: uppercase; }
+.notice { border-left: 4px solid #08777b; background: #f1f7f7; padding: 10px 12px; margin: 14px 0; }
+.provider-card { break-inside: avoid; border: 1px solid #bccdd5; border-radius: 9px; margin: 0 0 14px; padding: 14px 16px; }
+.provider-card h2 { margin: 0 0 3px; font-size: 15pt; }
+.provider-card .specialty { color: #08777b; font-weight: 650; margin-bottom: 9px; }
+.provider-card dl { display: grid; grid-template-columns: 118px 1fr; gap: 5px 10px; margin: 8px 0; }
+.provider-card dt { color: #526476; font-weight: 700; }
+.provider-card dd { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 7px; margin: 11px 0; }
+.actions a { border: 1px solid #08777b; border-radius: 5px; padding: 5px 9px; text-decoration: none; }
+.status { display: inline-block; border: 1px solid #94abb5; border-radius: 999px; padding: 2px 8px; font-size: 8.5pt; }
+.sponsored { color: #7a4c00; font-weight: 700; }
+.warnings { color: #6c3d00; }
+.sources { font-size: 9pt; }
+.footer-note { border-top: 1px solid #c8d7de; color: #526476; font-size: 9pt; margin-top: 24px; padding-top: 12px; }
+[dir="rtl"] .notice { border-left: 0; border-right: 4px solid #08777b; }
+[dir="rtl"] .provider-card dl { grid-template-columns: 1fr 118px; }
+
+@media print {
+  body { max-width: none; padding: 0; }
+  a { color: #172b3a; text-decoration: none; }
+}
+
+@media (max-width: 620px) {
+  body { padding: 18px; }
+  .summary-grid { grid-template-columns: 1fr; }
+  .provider-card dl { grid-template-columns: 1fr; }
+}
+</style></head>
+<body>
+  <header><div class="eyebrow">Consultation Clarity</div><h1>Opções de Profissionais de Saúde Próximos</h1></header>
+  <section class="summary-grid">
+    <div class="summary-item"><strong>Especialidade selecionada</strong>neurologia</div>
+    <div class="summary-item"><strong>Localização selecionada</strong>Cidade Sintética · aproximada</div>
+    <div class="summary-item"><strong>Preferências selecionadas</strong>Até 15 km; Plano de Teste; atendimento em português; acesso sem degraus</div>
+    <div class="summary-item"><strong>Verificado</strong>2026-07-14T10:30:00+01:00</div>
+  </section>
+  <div class="notice">O Consultation Clarity não recomenda nem certifica os profissionais apresentados. Os resultados baseiam-se em informação pública e nas preferências selecionadas pelo utilizador. A informação pode mudar e deve ser confirmada diretamente com o prestador.</div>
+  <article class="provider-card">
+          <h2>Profissional Sintético Alfa</h2>
+          <div class="specialty">Neurologia</div>
+          <dl><dt>Clínica</dt><dd>Clínica de Teste Horizonte</dd><dt>Distância</dt><dd>4.2 km (estimada)</dd><dt>Tempo de viagem</dt><dd>14 minutes · public_transport (estimada)</dd><dt>Morada</dt><dd>Avenida de Teste 1, Cidade Sintética</dd><dt>Telefone</dt><dd>+351 000 000 001</dd><dt>Horário</dt><dd>Synthetic fixture: weekdays 09:00–18:00</dd><dt>Idiomas</dt><dd>Português, English</dd><dt>Seguro</dt><dd>Plano de Teste</dd><dt>Acessibilidade</dt><dd>Acesso sem degraus</dd><dt>Registo profissional</dt><dd>verified_in_professional_registry</dd><dt>Site</dt><dd><a href="https://synthetic-neuro-one.example.invalid">https://synthetic-neuro-one.example.invalid</a></dd><dt>Marcação</dt><dd><a href="https://synthetic-neuro-one.example.invalid/book">https://synthetic-neuro-one.example.invalid/book</a></dd><dt>Direções</dt><dd><a href="https://maps.example.invalid/directions/synthetic-one">https://maps.example.invalid/directions/synthetic-one</a></dd></dl>
+          <div class="actions"><a href="tel:+351000000001">Ligar</a><a href="https://synthetic-neuro-one.example.invalid">Abrir site</a><a href="https://synthetic-neuro-one.example.invalid/book">Marcar consulta</a><a href="https://maps.example.invalid/directions/synthetic-one">Obter direções</a></div>
+          <strong>Porque pode corresponder</strong><ul><li>Listed specialty matches the requested consultation</li><li>Approximate location is within the selected distance</li></ul>
+          <span class="status">verified_across_multiple_sources</span>
+          <div><strong>Verificado:</strong> 2026-07-14T10:30:00+01:00</div>
+          <div class="warnings"><strong>Avisos sobre os dados</strong><ul><li>SYNTHETIC TEST PROVIDER — NOT A REAL PROFESSIONAL OR CLINIC</li></ul></div>
+          <div class="sources"><strong>Fontes</strong><ul><li><a href="https://synthetic-neuro-one.example.invalid">Synthetic clinic website</a> — official_clinic_or_hospital; 2026-07-14T10:30:00+01:00</li><li><a href="https://synthetic-registry.example.invalid/records/001">Synthetic registry record</a> — official_registry; 2026-07-14T10:28:00+01:00</li></ul></div>
+        </article><article class="provider-card">
+          <h2>Centro Neurológico Sintético Aurora</h2>
+          <div class="specialty">Neurologia e consulta de cefaleias</div>
+          <dl><dt>Clínica</dt><dd>Centro Neurológico Sintético Aurora</dd><dt>Distância</dt><dd>7.8 km (estimada)</dd><dt>Tempo de viagem</dt><dd>Não disponível publicamente quando verificado</dd><dt>Morada</dt><dd>Rua Fictícia 20, Cidade Sintética</dd><dt>Telefone</dt><dd>+351 000 000 002</dd><dt>Horário</dt><dd>Não disponível publicamente quando verificado</dd><dt>Idiomas</dt><dd>Português</dd><dt>Seguro</dt><dd>Não disponível publicamente quando verificado</dd><dt>Acessibilidade</dt><dd>Não disponível publicamente quando verificado</dd><dt>Registo profissional</dt><dd>not_available</dd><dt>Site</dt><dd><a href="https://synthetic-neuro-two.example.invalid">https://synthetic-neuro-two.example.invalid</a></dd><dt>Marcação</dt><dd>Não disponível publicamente quando verificado</dd><dt>Direções</dt><dd>Não disponível publicamente quando verificado</dd></dl>
+          <div class="actions"><a href="tel:+351000000002">Ligar</a><a href="https://synthetic-neuro-two.example.invalid">Abrir site</a></div>
+          <strong>Porque pode corresponder</strong><ul><li>The clinic lists the requested specialty</li></ul>
+          <span class="status">verified_on_official_site</span>
+          <div><strong>Verificado:</strong> 2026-07-14T10:25:00+01:00</div>
+          <div class="warnings"><strong>Avisos sobre os dados</strong><ul><li>SYNTHETIC TEST PROVIDER — NOT A REAL PROFESSIONAL OR CLINIC</li><li>Insurance participation was not verified in this fixture</li></ul></div>
+          <div class="sources"><strong>Fontes</strong><ul><li><a href="https://synthetic-neuro-two.example.invalid">Synthetic clinic website</a> — official_clinic_or_hospital; 2026-07-14T10:25:00+01:00</li></ul></div>
+        </article><article class="provider-card">
+          <h2>Profissional Sintético Beta</h2>
+          <div class="specialty">Neurologia</div>
+          <dl><dt>Clínica</dt><dd>Consultório de Teste Vale</dd><dt>Distância</dt><dd>11.4 km (estimada)</dd><dt>Tempo de viagem</dt><dd>Não disponível publicamente quando verificado</dd><dt>Morada</dt><dd>Praça Imaginária 3, Cidade Sintética</dd><dt>Telefone</dt><dd>Não disponível publicamente quando verificado</dd><dt>Horário</dt><dd>Não disponível publicamente quando verificado</dd><dt>Idiomas</dt><dd>Não disponível publicamente quando verificado</dd><dt>Seguro</dt><dd>Não disponível publicamente quando verificado</dd><dt>Acessibilidade</dt><dd>Não disponível publicamente quando verificado</dd><dt>Registo profissional</dt><dd>not_checked</dd><dt>Site</dt><dd><a href="https://synthetic-neuro-three.example.invalid">https://synthetic-neuro-three.example.invalid</a></dd><dt>Marcação</dt><dd>Não disponível publicamente quando verificado</dd><dt>Direções</dt><dd><a href="https://maps.example.invalid/directions/synthetic-three">https://maps.example.invalid/directions/synthetic-three</a></dd></dl>
+          <div class="actions"><a href="https://synthetic-neuro-three.example.invalid">Abrir site</a><a href="https://maps.example.invalid/directions/synthetic-three">Obter direções</a></div>
+          <strong>Porque pode corresponder</strong><ul><li>Listed specialty matches the requested category</li></ul>
+          <span class="status">business_listing_only</span>
+          <div><strong>Verificado:</strong> 2026-07-14T10:20:00+01:00</div>
+          <div class="warnings"><strong>Avisos sobre os dados</strong><ul><li>SYNTHETIC TEST PROVIDER — NOT A REAL PROFESSIONAL OR CLINIC</li><li>Telephone and booking information were not available in the synthetic source</li></ul></div>
+          <div class="sources"><strong>Fontes</strong><ul><li><a href="https://synthetic-listing.example.invalid/provider/003">Synthetic business listing</a> — business_or_maps_listing; 2026-07-14T10:20:00+01:00</li></ul></div>
+        </article>
+  <section><h2>Sugestão de guião para a chamada</h2><div class="notice">Olá. Gostaria de marcar uma consulta de neurologia. Tenho um resumo conciso para a consulta. Podem indicar-me o profissional adequado para este tipo de consulta e a primeira data disponível?</div></section>
+  <footer class="footer-note">A informação sobre os prestadores foi verificada em 14 de julho de 2026 às 10:30 e pode mudar. Confirme diretamente os contactos e a disponibilidade.<br>O Consultation Clarity não recomenda nem certifica os profissionais apresentados. Os resultados baseiam-se em informação pública e nas preferências selecionadas pelo utilizador. A informação pode mudar e deve ser confirmada diretamente com o prestador.</footer>
+</body></html>

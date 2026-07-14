@@ -1,0 +1,236 @@
+{
+  "schema_version": "0.2.0",
+  "provider_search": {
+    "requested": true,
+    "consent_to_search": true,
+    "searched_at": "2026-07-14T10:30:00+01:00",
+    "search_language": "pt-PT",
+    "country": "Portugal",
+    "location": {
+      "type": "city",
+      "display_value": "Cidade Sintética",
+      "precise_coordinates_stored": false,
+      "distance_is_approximate": true
+    },
+    "requested_specialties": [
+      "neurologia"
+    ],
+    "preferences": {
+      "maximum_distance_km": 15,
+      "insurance": "Plano de Teste",
+      "languages": [
+        "Português"
+      ],
+      "accessibility": [
+        "Acesso sem degraus"
+      ],
+      "priority": "specialty_match_and_distance"
+    },
+    "preferences_summary": "Até 15 km; Plano de Teste; atendimento em português; acesso sem degraus",
+    "ranking_method": "Ordered by listed specialty match, registry verification, approximate distance, and selected practical preferences. Reviews were not used as proof of clinical quality.",
+    "call_script": "Olá. Gostaria de marcar uma consulta de neurologia. Tenho um resumo conciso para a consulta. Podem indicar-me o profissional adequado para este tipo de consulta e a primeira data disponível?",
+    "disclaimer": "O Consultation Clarity não recomenda nem certifica os profissionais apresentados. Os resultados baseiam-se em informação pública e nas preferências selecionadas pelo utilizador. A informação pode mudar e deve ser confirmada diretamente com o prestador.",
+    "freshness_note": "A informação sobre os prestadores foi verificada em 14 de julho de 2026 às 10:30 e pode mudar. Confirme diretamente os contactos e a disponibilidade.",
+    "results": [
+      {
+        "id": "provider-synthetic-001",
+        "provider_name": "Profissional Sintético Alfa",
+        "clinic_name": "Clínica de Teste Horizonte",
+        "profession": "Physician",
+        "specialty": "Neurologia",
+        "address": {
+          "display_address": "Avenida de Teste 1, Cidade Sintética",
+          "latitude": null,
+          "longitude": null,
+          "source_type": "official_clinic_or_hospital"
+        },
+        "distance": {
+          "value": 4.2,
+          "unit": "km",
+          "estimated": true
+        },
+        "travel_time": {
+          "value": 14,
+          "unit": "minutes",
+          "mode": "public_transport",
+          "estimated": true
+        },
+        "telephone": {
+          "display": "+351 000 000 001",
+          "international": "+351000000001",
+          "call_uri": "tel:+351000000001",
+          "extension": null,
+          "source_type": "official_clinic_or_hospital"
+        },
+        "website": "https://synthetic-neuro-one.example.invalid",
+        "booking_url": "https://synthetic-neuro-one.example.invalid/book",
+        "directions_url": "https://maps.example.invalid/directions/synthetic-one",
+        "opening_hours": [
+          "Synthetic fixture: weekdays 09:00–18:00"
+        ],
+        "languages": [
+          "Português",
+          "English"
+        ],
+        "insurance": [
+          "Plano de Teste"
+        ],
+        "accessibility": [
+          "Acesso sem degraus"
+        ],
+        "registration": {
+          "status": "verified_in_professional_registry",
+          "registry_name": "Synthetic Professional Registry",
+          "registry_reference": "SYNTHETIC-001",
+          "checked_at": "2026-07-14T10:28:00+01:00"
+        },
+        "match_reasons": [
+          "Listed specialty matches the requested consultation",
+          "Approximate location is within the selected distance"
+        ],
+        "ranking_explanation": [
+          "Registration and contact information are represented as verified only within this synthetic fixture"
+        ],
+        "verification_status": "verified_across_multiple_sources",
+        "sources": [
+          {
+            "source_name": "Synthetic clinic website",
+            "source_url": "https://synthetic-neuro-one.example.invalid",
+            "source_type": "official_clinic_or_hospital",
+            "checked_at": "2026-07-14T10:30:00+01:00",
+            "sponsored": false
+          },
+          {
+            "source_name": "Synthetic registry record",
+            "source_url": "https://synthetic-registry.example.invalid/records/001",
+            "source_type": "official_registry",
+            "checked_at": "2026-07-14T10:28:00+01:00",
+            "sponsored": false
+          }
+        ],
+        "checked_at": "2026-07-14T10:30:00+01:00",
+        "sponsored": false,
+        "sponsorship_label": null,
+        "data_warnings": [
+          "SYNTHETIC TEST PROVIDER — NOT A REAL PROFESSIONAL OR CLINIC"
+        ]
+      },
+      {
+        "id": "provider-synthetic-002",
+        "provider_name": null,
+        "clinic_name": "Centro Neurológico Sintético Aurora",
+        "profession": "Clinic",
+        "specialty": "Neurologia e consulta de cefaleias",
+        "address": {
+          "display_address": "Rua Fictícia 20, Cidade Sintética",
+          "latitude": null,
+          "longitude": null,
+          "source_type": "official_clinic_or_hospital"
+        },
+        "distance": {
+          "value": 7.8,
+          "unit": "km",
+          "estimated": true
+        },
+        "travel_time": null,
+        "telephone": {
+          "display": "+351 000 000 002",
+          "international": "+351000000002",
+          "call_uri": "tel:+351000000002",
+          "extension": null,
+          "source_type": "official_clinic_or_hospital"
+        },
+        "website": "https://synthetic-neuro-two.example.invalid",
+        "booking_url": null,
+        "directions_url": null,
+        "opening_hours": [],
+        "languages": [
+          "Português"
+        ],
+        "insurance": [],
+        "accessibility": [],
+        "registration": {
+          "status": "not_available",
+          "registry_name": null,
+          "registry_reference": null,
+          "checked_at": null
+        },
+        "match_reasons": [
+          "The clinic lists the requested specialty"
+        ],
+        "ranking_explanation": [],
+        "verification_status": "verified_on_official_site",
+        "sources": [
+          {
+            "source_name": "Synthetic clinic website",
+            "source_url": "https://synthetic-neuro-two.example.invalid",
+            "source_type": "official_clinic_or_hospital",
+            "checked_at": "2026-07-14T10:25:00+01:00",
+            "sponsored": false
+          }
+        ],
+        "checked_at": "2026-07-14T10:25:00+01:00",
+        "sponsored": false,
+        "sponsorship_label": null,
+        "data_warnings": [
+          "SYNTHETIC TEST PROVIDER — NOT A REAL PROFESSIONAL OR CLINIC",
+          "Insurance participation was not verified in this fixture"
+        ]
+      },
+      {
+        "id": "provider-synthetic-003",
+        "provider_name": "Profissional Sintético Beta",
+        "clinic_name": "Consultório de Teste Vale",
+        "profession": "Physician",
+        "specialty": "Neurologia",
+        "address": {
+          "display_address": "Praça Imaginária 3, Cidade Sintética",
+          "latitude": null,
+          "longitude": null,
+          "source_type": "business_or_maps_listing"
+        },
+        "distance": {
+          "value": 11.4,
+          "unit": "km",
+          "estimated": true
+        },
+        "travel_time": null,
+        "telephone": null,
+        "website": "https://synthetic-neuro-three.example.invalid",
+        "booking_url": null,
+        "directions_url": "https://maps.example.invalid/directions/synthetic-three",
+        "opening_hours": [],
+        "languages": [],
+        "insurance": [],
+        "accessibility": [],
+        "registration": {
+          "status": "not_checked",
+          "registry_name": null,
+          "registry_reference": null,
+          "checked_at": null
+        },
+        "match_reasons": [
+          "Listed specialty matches the requested category"
+        ],
+        "ranking_explanation": [],
+        "verification_status": "business_listing_only",
+        "sources": [
+          {
+            "source_name": "Synthetic business listing",
+            "source_url": "https://synthetic-listing.example.invalid/provider/003",
+            "source_type": "business_or_maps_listing",
+            "checked_at": "2026-07-14T10:20:00+01:00",
+            "sponsored": false
+          }
+        ],
+        "checked_at": "2026-07-14T10:20:00+01:00",
+        "sponsored": false,
+        "sponsorship_label": null,
+        "data_warnings": [
+          "SYNTHETIC TEST PROVIDER — NOT A REAL PROFESSIONAL OR CLINIC",
+          "Telephone and booking information were not available in the synthetic source"
+        ]
+      }
+    ]
+  }
+}

@@ -14,6 +14,8 @@ It is not:
 
 Outputs may be incomplete, inaccurate, mistranslated, or based on incorrect user recollection. A qualified healthcare professional must verify relevant information.
 
+The optional nearby professional finder does not make a clinical referral, endorse or certify a professional, determine the objectively best clinician, or guarantee that a listed professional can diagnose, treat, or resolve a concern. Public registration, address, telephone, hours, availability, insurance network, price, and booking information may change. Confirm details directly with the provider and insurer before booking or travelling.
+
 The project does not guarantee that urgent conditions will be detected. Users experiencing severe, sudden, rapidly worsening, or potentially life-threatening symptoms should contact local emergency services or seek emergency care rather than rely on this skill.
 
 The maintainers provide the software under the terms of the Apache License 2.0, without warranties or guarantees of fitness for clinical use.

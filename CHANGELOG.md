@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.2.0] — 2026-07-14
+
+### Added
+
+- Optional multilingual nearby healthcare professional finder with affirmative consent and approximate-location controls.
+- Host-tool search workflow prioritizing professional registries, official health-service and clinic pages, insurer directories, and transparent fallback behavior.
+- Separate provider-options schema and Markdown, HTML, PDF, DOCX, and JSON exports with visible telephone numbers and call, booking, website, and directions actions.
+- Deterministic network-free utilities for minimized search queries, conservative telephone normalization, source prioritization, duplicate merging, contact conflict warnings, freshness checks, and explainable practical-fit ranking.
+- Synthetic provider fixtures and automated coverage for consent, privacy, urgent interruption, verification, ranking, direct contact actions, Unicode, RTL rendering, and document generation.
+
+### Safety and privacy
+
+- Provider categories remain consultation-goal suggestions rather than diagnoses or referrals.
+- Provider results are separate from the permanent medical history by default and never imply endorsement, certification, guaranteed accuracy, or an objectively best clinician.
+- Search queries exclude medical history, medications, documents, photographs, identifiers, and precise home location.
+
 ## [0.1.0] — 2026-07-14
 
 ### Added

@@ -23,6 +23,7 @@ A short appointment may need to cover years of changing symptoms, repeated episo
 - Requests explicit user correction before confirmation.
 - Generates validated JSON, Markdown, HTML, professional PDF, and editable DOCX.
 - Works in the language of the user's latest substantive message and supports a different report language.
+- Optionally finds nearby healthcare professionals after consent, verifies public details, explains practical-fit ranking, and creates separate call-ready provider-option files.
 
 The skill never diagnoses, states disease probabilities, recommends medication changes or personalized doses, interprets raw medical imaging as a radiologist, invents missing facts, or claims medical review without recorded evidence.
 
@@ -37,6 +38,8 @@ User narrative
   → contradiction detection
   → user verification
   → PDF, DOCX, HTML, Markdown, and JSON
+  → optional nearby professional search with consent
+  → separate provider options with sources and timestamps
 ```
 
 Full intake asks only relevant questions: main concern and goal, current episode, symptom sequence, recurrence pattern, function, triggers and relief, medications as reported, previous assessment, relevant background, warning signs, missing details, and patient priorities. It does not force an exhaustive medical questionnaire.
@@ -46,6 +49,16 @@ Before final output, the skill asks:
 > Does this accurately represent what happened? Please correct anything that is wrong, incomplete, or uncertain.
 
 The record is marked `confirmed_by_user`, `partially_confirmed`, or `not_confirmed`. Continued conversation is not treated as confirmation.
+
+## Optional nearby professional finder
+
+After a confirmed summary, report, or appointment-preparation output, the agent can offer to find potentially suitable healthcare professionals nearby. It does not search automatically. The user confirms the professional category, provides only an approximate area such as a city or postal code, and chooses any practical preferences that matter. Exact home addresses are not required, and device-derived location is used only with separate permission.
+
+Search uses live web, business, maps, browser, registry, or location tools supplied by the host environment. The bundled Python scripts perform no network requests. Queries contain only the specialty, approximate location, and selected preferences—not the health history, medications, documents, photographs, identifiers, or consultation brief.
+
+The workflow prioritizes official professional registries, public health-service directories, official clinic or hospital pages, and official insurer directories. It records sources and check times, merges clear duplicates, preserves conflicting telephone or address data, and ranks practical fit using explained factors such as specialty match, verified registration, distance, insurance, language, accessibility, and booking information. Reviews remain a secondary signal and are not proof of clinical quality.
+
+Results never claim to identify the objectively best clinician and do not imply endorsement. When no live search tool is available, the agent says so and provides minimized manual search terms instead of inventing listings. See [docs/provider-finder.md](docs/provider-finder.md).
 
 ## Provenance
 
@@ -76,6 +89,14 @@ For medical documents, the skill distinguishes written content from recollection
 - `consultation-brief.html` — semantic, print-ready source
 - `consultation-brief.pdf` — A4 clinician-reading document
 - `consultation-brief.docx` — editable Word document
+
+Optional, time-sensitive provider search is exported separately:
+
+- `nearby-provider-options.json` — validated search criteria, results, sources, warnings, and timestamps
+- `nearby-provider-options.md` — portable comparison
+- `nearby-provider-options.html` — call, website, booking, and directions links
+- `nearby-provider-options.pdf` — printable provider cards with visible phone numbers
+- `nearby-provider-options.docx` — editable provider comparison
 
 The PDF first page is designed for a 30–60 second scan: status, clinician-review note, intended consultation, date, language, disclaimer, reason, executive summary, functional impact, priorities, and only important warnings. Later pages contain only relevant sections, clear tables, provenance, questions, and selected images. Page numbers and restrained navy/teal styling remain readable in black and white.
 
@@ -179,6 +200,22 @@ Different interview/report languages:
 Interview me in Portuguese, but generate the report in English. Keep all medication and examination names unchanged.
 ```
 
+Nearby professional finder example:
+
+```text
+User: “Help me prepare for an appointment about recurring headaches.”
+
+Agent: [Completes and confirms the consultation brief.]
+
+Agent: “Would you like me to find nearby neurologists or headache clinics?”
+
+User: “Yes. Prioritize options within 15 km that accept my insurance.”
+
+Agent: [Confirms an approximate location, then returns verified nearby options with visible phone numbers, website, booking, directions, sources, and check times.]
+```
+
+The provider finder is optional. It does not endorse professionals, guarantee data accuracy or availability, or send the medical report to a search provider.
+
 See [examples/example-prompts.md](examples/example-prompts.md) and the two fully synthetic records in `examples/`.
 
 ## Local document generation
@@ -193,6 +230,16 @@ python skills/consultation-clarity/scripts/render_report.py \
   --pdf --docx --include-images
 ```
 
+Render the fully synthetic provider fixture:
+
+```bash
+python skills/consultation-clarity/scripts/provider_finder.py validate \
+  examples/synthetic-provider-options.json
+python skills/consultation-clarity/scripts/render_provider_options.py \
+  examples/synthetic-provider-options.json \
+  --output-dir build/provider-options --pdf --docx
+```
+
 Useful options include `--pdf`, `--docx`, `--include-images`, `--exclude-images`, `--max-image-width`, `--image-quality`, `--report-language`, `--template`, `--output-dir`, and `--overwrite`. Invalid records and missing dependencies fail clearly. Existing files are never silently overwritten. Scripts perform no network calls or telemetry.
 
 ## Development and tests
@@ -203,13 +250,16 @@ python -m unittest discover -s tests -v
 python skills/consultation-clarity/scripts/check_skill.py skills/consultation-clarity
 python skills/consultation-clarity/scripts/validate_record.py examples/synthetic-headache-case.json
 python skills/consultation-clarity/scripts/validate_record.py examples/synthetic-shoulder-case.json
+python skills/consultation-clarity/scripts/provider_finder.py validate examples/synthetic-provider-options.json
 ```
 
-GitHub Actions installs document dependencies, validates the skill and both records, runs all tests, renders PDF/DOCX/HTML/Markdown/JSON, and verifies non-empty outputs with read-only repository permissions.
+GitHub Actions installs document dependencies, validates the skill, both consultation records, and the provider fixture, runs all tests, renders every PDF/DOCX/HTML/Markdown/JSON output, and verifies non-empty files with read-only repository permissions.
 
 ## Privacy and safety
 
 The skill has no required backend, telemetry, analytics, automatic upload, sharing, or report publication. The host AI platform may still process prompts and files, and its privacy policies apply. Avoid unnecessary identifiers. Automated anonymization and identifier review are imperfect and require manual review. Prefer appropriate secure healthcare channels for real reports.
+
+Provider search requires affirmative consent and uses the least precise useful location. Provider options are separate from the permanent medical history by default. Public contact details, professional registration, availability, insurance network status, and travel estimates can change and must be confirmed directly.
 
 Potentially life-threatening symptoms interrupt routine intake. The urgent-warning reference is non-exhaustive, non-diagnostic, not proof of safety, and not a replacement for local emergency assessment. Formal healthcare deployment requires additional legal, privacy, security, clinical, accessibility, and regulatory assessment.
 
@@ -225,6 +275,7 @@ Read [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md), [DISCLAIMER.md](DISCL
 - [Image handling](docs/image-handling.md)
 - [Multilingual design](docs/multilingual-design.md)
 - [Evaluation plan](docs/evaluation-plan.md)
+- [Nearby professional finder](docs/provider-finder.md)
 - [Roadmap](ROADMAP.md)
 - [Contributing](CONTRIBUTING.md)
 

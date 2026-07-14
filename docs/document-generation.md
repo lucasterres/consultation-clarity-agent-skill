@@ -25,3 +25,11 @@ python -m pip install -e ".[documents]"
 ```
 
 The group installs `jsonschema`, `Pillow`, `python-docx`, `WeasyPrint`, and ReportLab. WeasyPrint is the HTML/CSS renderer on supported hosts. A structured ReportLab fallback is used when native WeasyPrint libraries are unavailable. Missing PDF or DOCX dependencies cause an explicit failure; the renderer never reports a file it did not create.
+
+## Separate provider-option documents
+
+Optional nearby professional results use `provider-options.schema.json` and `render_provider_options.py`, not the clinical history template. The outputs are `nearby-provider-options.json`, `.md`, `.html`, `.pdf`, and `.docx`. This prevents rapidly changing business information from becoming part of the permanent consultation brief.
+
+The provider PDF begins with selected specialty, approximate location, preferences, result count, search time, and a verification note, followed by compact cards. Cards keep the public phone number visible and show address, distance, links, match reasons, verification state, sources, and check times. The design avoids star-led rankings, promotional styling, and any visual endorsement.
+
+HTML exposes textual `tel:`, website, booking, and directions links. DOCX uses editable tables and external links. PDF and DOCX always display complete phone text when available. Unicode content is preserved; HTML document direction follows right-to-left languages. Provider exports carry the non-endorsement disclaimer and do not silently overwrite existing files.

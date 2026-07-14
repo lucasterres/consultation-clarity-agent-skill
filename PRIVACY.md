@@ -37,6 +37,14 @@ Images may retain indirect identifiers even after obvious text or EXIF metadata 
 
 The skill must not send or publish reports without the user's explicit request. Prefer secure healthcare channels for real clinical information.
 
+## Nearby provider search
+
+Provider search is optional and requires affirmative consent. The user can provide a city, municipality, neighbourhood, postal code, or approximate area; an exact home address is not required. Device-derived location requires separate permission and precise coordinates are not retained by default.
+
+Search queries contain only the confirmed professional category, approximate location, and explicitly selected practical preferences. They must not contain the patient's name, symptom narrative, medication list, documents, photographs, identifiers, or consultation-brief content. Location and provider results remain in separate time-sensitive files rather than the permanent medical history unless the user explicitly requests otherwise.
+
+Live search uses tools and services provided by the host AI platform. Those providers may receive the minimized query, and their privacy terms apply. Bundled Consultation Clarity Python scripts make no network calls. Users should avoid including an insurance member number or other identifier when asking about network participation.
+
 ## Development data
 
 Contributors should use synthetic or properly de-identified test cases. Do not commit real patient records, images, identifiers, access tokens, or private medical documents.
