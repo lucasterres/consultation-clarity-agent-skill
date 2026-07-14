@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+.DS_Store
+Thumbs.db
+consultation-brief.md
+consultation-brief.html
+consultation-brief.pdf
+consultation-brief.docx
+structured-history.json
+*.tmp
+*.log
