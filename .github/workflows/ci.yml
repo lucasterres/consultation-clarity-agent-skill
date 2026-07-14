@@ -26,12 +26,14 @@ jobs:
         run: |
           python skills/consultation-clarity/scripts/validate_record.py examples/synthetic-headache-case.json
           python skills/consultation-clarity/scripts/validate_record.py examples/synthetic-shoulder-case.json
+          python skills/consultation-clarity/scripts/provider_finder.py validate examples/synthetic-provider-options.json
       - name: Run tests
         run: python -m unittest discover -s tests -v
       - name: Render complete synthetic outputs
         run: |
           python skills/consultation-clarity/scripts/render_report.py examples/synthetic-headache-case.json --output-dir build/headache --pdf --docx
           python skills/consultation-clarity/scripts/render_report.py examples/synthetic-shoulder-case.json --output-dir build/shoulder --pdf --docx --include-images
+          python skills/consultation-clarity/scripts/render_provider_options.py examples/synthetic-provider-options.json --output-dir build/providers --pdf --docx
       - name: Verify non-empty outputs
         run: |
           for case in headache shoulder; do
@@ -41,3 +43,8 @@ jobs:
             test -s build/$case/consultation-brief.pdf
             test -s build/$case/consultation-brief.docx
           done
+          test -s build/providers/nearby-provider-options.json
+          test -s build/providers/nearby-provider-options.md
+          test -s build/providers/nearby-provider-options.html
+          test -s build/providers/nearby-provider-options.pdf
+          test -s build/providers/nearby-provider-options.docx
