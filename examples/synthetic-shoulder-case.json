@@ -1,0 +1,66 @@
+{
+  "schema_version": "0.1.0",
+  "meta": {
+    "title": "Patient Consultation Brief",
+    "generated_at": "2026-07-13T14:00:00+01:00",
+    "interview_language": "pt-PT",
+    "report_language": "en",
+    "confirmation_status": "partially_confirmed",
+    "clinician_review_status": "not_recorded",
+    "intended_clinician": "Physiotherapy consultation",
+    "intended_specialty": "Musculoskeletal assessment",
+    "direct_identifiers_included": false,
+    "synthetic_example": true
+  },
+  "chief_concern": "Recurring right shoulder discomfort after overhead activity, with uncertain onset dates.",
+  "patient_goal": "Clarify the episode pattern and functional effect before the appointment.",
+  "executive_summary": "In this synthetic case, the patient reports intermittent right shoulder discomfort for about eight months. Episodes are usually noticed after prolonged overhead activity and last from several hours to two days. The patient reports difficulty reaching a high shelf and sleeping on the right side during episodes. The exact first-onset month is contradictory in the source notes and remains unresolved. No written imaging report or clinician-confirmed diagnosis was supplied.",
+  "current_episode": {"onset": "Around 8 July 2026", "progression": "Improved over three days", "location": "Right shoulder", "description": "Aching discomfort during overhead reach", "current_status": "Improved but not fully resolved", "source_type": "patient_reported", "verification_status": "confirmed_by_user"},
+  "timeline": [
+    {"date_iso": null, "date_display": "Around November or December 2025", "approximate": true, "event": "First episode; exact month remains uncertain.", "source_type": "patient_reported", "verification_status": "reported_not_verified"},
+    {"date_iso": "2026-07-08", "date_display": "Approximately 8 July 2026", "approximate": true, "event": "Most recent episode began after overhead activity.", "source_type": "patient_reported", "verification_status": "confirmed_by_user"}
+  ],
+  "symptoms": [{"description": "Aching right shoulder discomfort during overhead reach.", "location": "shoulder", "side": "right", "severity": "Not rated", "pattern": "intermittent", "source_type": "patient_reported", "verification_status": "confirmed_by_user"}],
+  "functional_impact": ["Difficulty reaching a high shelf during episodes.", "Avoids sleeping on the right side during episodes."],
+  "triggers": ["Prolonged overhead activity is a reported association."],
+  "relieving_factors": ["Rest is reported to help over one to three days."],
+  "medications": [],
+  "tests_and_consultations": [],
+  "clinician_confirmed_information": [],
+  "relevant_background": [],
+  "documents": [],
+  "images": [
+    {
+      "id": "image-001",
+      "file_path": "attachments/synthetic-shoulder-image.png",
+      "source_type": "patient_uploaded",
+      "verification_status": "confirmed_by_user",
+      "captured_date": "2026-07-09",
+      "captured_date_display": "9 July 2026",
+      "captured_date_approximate": false,
+      "subject": "synthetic shoulder test card",
+      "body_region": "shoulder",
+      "side": "right",
+      "patient_description": "Synthetic fixture used only to test report image layout; it contains no clinical evidence.",
+      "visible_features": [],
+      "privacy_review": {"reviewed": true, "possible_identifiers": [], "exif_removed": false, "review_note": "Repository-generated synthetic fixture."},
+      "include_in_report": true
+    }
+  ],
+  "warning_signs": {"reported": [], "explicitly_denied": [], "not_assessed": ["No complete warning-sign interview was performed in this synthetic transform example."], "action_taken": null},
+  "contradictions_to_confirm": [{"statements": [
+    {"statement": "The first episode was around November 2025.", "source_type": "patient_reported", "verification_status": "reported_not_verified", "source_reference": "Synthetic note A", "confidence": "medium"},
+    {"statement": "The first episode may have been in December 2025.", "source_type": "patient_reported", "verification_status": "reported_not_verified", "source_reference": "Synthetic note B", "confidence": "low"}
+  ], "resolution_status": "unresolved", "resolution_note": null}],
+  "unverified_information": ["Exact first-onset month remains unverified."],
+  "missing_information": ["No written imaging report was supplied."],
+  "patient_priorities": ["Explain the recurring functional limitation clearly."],
+  "questions_for_clinician": ["Which examination findings would help characterize this pattern?", "What changes should prompt earlier assessment?"],
+  "items_to_bring": [],
+  "provenance": [
+    {"statement": "Overhead activity is a patient-reported association, not a confirmed cause.", "source_type": "patient_reported", "verification_status": "confirmed_by_user", "source_reference": null, "confidence": "high"},
+    {"statement": "The synthetic image is a layout fixture and not medical evidence.", "source_type": "patient_uploaded", "verification_status": "confirmed_by_user", "source_reference": "image-001", "confidence": "high"}
+  ],
+  "section_confirmations": {"timeline": "partially_confirmed", "images": "confirmed_by_user"},
+  "change_log": [{"date": "2026-07-13", "change": "Initial synthetic case created for document and image tests.", "source_type": "ai_organized"}]
+}

@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install document dependencies
+        run: python -m pip install -e ".[dev,documents]"
+      - name: Generate synthetic image fixtures
+        run: python examples/attachments/generate_fixtures.py
+      - name: Validate Agent Skill
+        run: python skills/consultation-clarity/scripts/check_skill.py skills/consultation-clarity
+      - name: Validate synthetic records
+        run: |
+          python skills/consultation-clarity/scripts/validate_record.py examples/synthetic-headache-case.json
+          python skills/consultation-clarity/scripts/validate_record.py examples/synthetic-shoulder-case.json
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Render complete synthetic outputs
+        run: |
+          python skills/consultation-clarity/scripts/render_report.py examples/synthetic-headache-case.json --output-dir build/headache --pdf --docx
+          python skills/consultation-clarity/scripts/render_report.py examples/synthetic-shoulder-case.json --output-dir build/shoulder --pdf --docx --include-images
+      - name: Verify non-empty outputs
+        run: |
+          for case in headache shoulder; do
+            test -s build/$case/structured-history.json
+            test -s build/$case/consultation-brief.md
+            test -s build/$case/consultation-brief.html
+            test -s build/$case/consultation-brief.pdf
+            test -s build/$case/consultation-brief.docx
+          done

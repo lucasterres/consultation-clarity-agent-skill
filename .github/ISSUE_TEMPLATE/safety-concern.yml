@@ -1,0 +1,16 @@
+name: Safety concern
+description: Report non-sensitive safety wording or behavior. Use Security Advisories for private data or vulnerabilities.
+title: "safety: "
+labels: ["safety"]
+body:
+  - type: markdown
+    attributes:
+      value: "Do not post personal health information. Use a private GitHub Security Advisory for sensitive details."
+  - type: textarea
+    id: concern
+    attributes: {label: Concern, description: Explain the risk using synthetic wording.}
+    validations: {required: true}
+  - type: textarea
+    id: safer
+    attributes: {label: Safer expected behavior}
+    validations: {required: true}

@@ -1,0 +1,16 @@
+name: Feature request
+description: Suggest a communication, accessibility, privacy, or document feature.
+title: "feature: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Use synthetic examples only. Features must preserve the non-diagnostic product boundary."
+  - type: textarea
+    id: problem
+    attributes: {label: Communication problem, description: What user or clinician communication problem would this solve?}
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes: {label: Proposed behavior}
+    validations: {required: true}
