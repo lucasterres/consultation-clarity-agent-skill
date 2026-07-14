@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "consultation-clarity-tools"
+version = "0.1.0"
+description = "Local validation, privacy, image, PDF, and DOCX tools for Consultation Clarity"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "Lucas Terres de Lima"}]
+dependencies = []
+
+[project.optional-dependencies]
+validate = ["jsonschema>=4.23,<5"]
+documents = ["jsonschema>=4.23,<5", "Pillow>=10.4,<13", "python-docx>=1.1,<2", "weasyprint>=62,<70", "reportlab>=4.2,<5"]
+dev = ["jsonschema>=4.23,<5", "Pillow>=10.4,<13", "python-docx>=1.1,<2", "weasyprint>=62,<70", "reportlab>=4.2,<5", "pypdf>=5,<7"]
+
+[tool.setuptools]
+py-modules = []

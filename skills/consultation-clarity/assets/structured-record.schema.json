@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/lucasterres/consultation-clarity-agent-skill/blob/main/skills/consultation-clarity/assets/structured-record.schema.json",
+  "title": "Consultation Clarity Structured History",
+  "description": "Canonical, provenance-aware record for every Consultation Clarity output.",
+  "type": "object",
+  "required": ["schema_version", "meta", "chief_concern", "executive_summary", "provenance"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "meta": {
+      "type": "object",
+      "required": ["interview_language", "report_language", "confirmation_status", "clinician_review_status", "direct_identifiers_included"],
+      "properties": {
+        "title": {"type": "string", "default": "Patient Consultation Brief"},
+        "generated_at": {"type": ["string", "null"], "format": "date-time"},
+        "interview_language": {"type": "string", "minLength": 2},
+        "report_language": {"type": "string", "minLength": 2},
+        "language": {"type": "string", "minLength": 2, "description": "Deprecated compatibility alias for report_language."},
+        "confirmation_status": {"enum": ["confirmed_by_user", "partially_confirmed", "not_confirmed"]},
+        "clinician_review_status": {"const": "not_recorded"},
+        "intended_clinician": {"type": ["string", "null"]},
+        "intended_specialty": {"type": ["string", "null"]},
+        "direct_identifiers_included": {"type": "boolean"},
+        "synthetic_example": {"type": "boolean", "default": false}
+      },
+      "additionalProperties": true
+    },
+    "chief_concern": {"type": "string", "minLength": 1},
+    "patient_goal": {"type": ["string", "null"]},
+    "executive_summary": {"type": "string", "minLength": 1},
+    "current_episode": {"type": ["object", "null"]},
+    "timeline": {"type": "array", "items": {"$ref": "#/$defs/timelineItem"}},
+    "symptoms": {"type": "array", "items": {"$ref": "#/$defs/symptom"}},
+    "functional_impact": {"type": "array", "items": {"$ref": "#/$defs/statementOrText"}},
+    "triggers": {"type": "array", "items": {"$ref": "#/$defs/statementOrText"}},
+    "relieving_factors": {"type": "array", "items": {"$ref": "#/$defs/statementOrText"}},
+    "medications": {"type": "array", "items": {"$ref": "#/$defs/medication"}},
+    "tests_and_consultations": {"type": "array", "items": {"$ref": "#/$defs/evidenceItem"}},
+    "clinician_confirmed_information": {"type": "array", "items": {"$ref": "#/$defs/evidenceItem"}},
+    "relevant_background": {"type": "array", "items": {"$ref": "#/$defs/evidenceItem"}},
+    "documents": {"type": "array", "items": {"$ref": "#/$defs/document"}},
+    "images": {"type": "array", "items": {"$ref": "#/$defs/image"}},
+    "warning_signs": {"$ref": "#/$defs/warningSigns"},
+    "contradictions_to_confirm": {"type": "array", "items": {"$ref": "#/$defs/contradiction"}},
+    "unverified_information": {"type": "array", "items": {"$ref": "#/$defs/statementOrText"}},
+    "missing_information": {"type": "array", "items": {"type": "string"}},
+    "patient_priorities": {"type": "array", "items": {"type": "string"}},
+    "questions_for_clinician": {"type": "array", "items": {"type": "string"}},
+    "items_to_bring": {"type": "array", "items": {"type": "string"}},
+    "provenance": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/evidenceItem"}},
+    "section_confirmations": {
+      "type": "object",
+      "additionalProperties": {"enum": ["confirmed_by_user", "partially_confirmed", "not_confirmed"]}
+    },
+    "change_log": {"type": "array", "items": {"$ref": "#/$defs/changeLogItem"}}
+  },
+  "$defs": {
+    "sourceType": {"enum": ["patient_reported", "caregiver_reported", "patient_uploaded", "document_extracted", "clinician_confirmed", "ai_organized", "unknown"]},
+    "verificationStatus": {"enum": ["verified_from_document", "confirmed_by_user", "reported_not_verified", "inferred_for_discussion", "not_reviewed", "unknown"]},
+    "confidence": {"enum": ["high", "medium", "low", "unknown"]},
+    "isoDate": {"type": ["string", "null"], "pattern": "^$|^\\d{4}-\\d{2}-\\d{2}$"},
+    "statementOrText": {
+      "oneOf": [
+        {"type": "string"},
+        {"$ref": "#/$defs/evidenceItem"}
+      ]
+    },
+    "timelineItem": {
+      "type": "object",
+      "required": ["date_iso", "date_display", "approximate", "event", "source_type", "verification_status"],
+      "properties": {
+        "date_iso": {"$ref": "#/$defs/isoDate"},
+        "date_display": {"type": "string", "minLength": 1},
+        "approximate": {"type": "boolean"},
+        "event": {"type": "string", "minLength": 1},
+        "source_type": {"$ref": "#/$defs/sourceType"},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"}
+      },
+      "additionalProperties": true
+    },
+    "symptom": {
+      "type": "object",
+      "required": ["description", "source_type", "verification_status"],
+      "properties": {
+        "description": {"type": "string", "minLength": 1},
+        "location": {"type": ["string", "null"]},
+        "side": {"type": ["string", "null"]},
+        "severity": {"type": ["string", "number", "null"]},
+        "pattern": {"type": ["string", "null"]},
+        "source_type": {"$ref": "#/$defs/sourceType"},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"}
+      },
+      "additionalProperties": true
+    },
+    "medication": {
+      "type": "object",
+      "required": ["name", "source_type", "verification_status"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "strength_as_reported": {"type": ["string", "null"]},
+        "strength": {"type": ["string", "null"], "description": "Deprecated compatibility alias."},
+        "reported_use": {"type": ["string", "null"]},
+        "duration": {"type": ["string", "null"]},
+        "reported_effect": {"type": ["string", "null"]},
+        "reported_adverse_effects": {"type": ["string", "null"]},
+        "verification_note": {"type": ["string", "null"]},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"},
+        "source_type": {"$ref": "#/$defs/sourceType"}
+      },
+      "additionalProperties": true
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": ["statement", "source_type", "verification_status"],
+      "properties": {
+        "statement": {"type": "string", "minLength": 1},
+        "source_type": {"$ref": "#/$defs/sourceType"},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"},
+        "source_reference": {"type": ["string", "null"]},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      },
+      "additionalProperties": true
+    },
+    "document": {
+      "type": "object",
+      "required": ["id", "document_type", "file_path", "source_type", "verification_status", "privacy_review"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^document-[A-Za-z0-9_-]+$"},
+        "document_type": {"type": "string"},
+        "file_path": {"type": "string"},
+        "document_date": {"$ref": "#/$defs/isoDate"},
+        "page_or_section": {"type": ["string", "null"]},
+        "summary": {"type": ["string", "null"]},
+        "source_type": {"const": "patient_uploaded"},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"},
+        "extraction_confidence": {"$ref": "#/$defs/confidence"},
+        "privacy_review": {"$ref": "#/$defs/privacyReview"}
+      },
+      "additionalProperties": true
+    },
+    "privacyReview": {
+      "type": "object",
+      "required": ["reviewed", "possible_identifiers", "exif_removed"],
+      "properties": {
+        "reviewed": {"type": "boolean"},
+        "possible_identifiers": {"type": "array", "items": {"type": "string"}},
+        "exif_removed": {"type": "boolean"},
+        "review_note": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "image": {
+      "type": "object",
+      "required": ["id", "file_path", "source_type", "verification_status", "captured_date", "captured_date_approximate", "patient_description", "visible_features", "privacy_review", "include_in_report"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^image-[A-Za-z0-9_-]+$"},
+        "file_path": {"type": "string", "minLength": 1},
+        "source_type": {"const": "patient_uploaded"},
+        "verification_status": {"$ref": "#/$defs/verificationStatus"},
+        "captured_date": {"$ref": "#/$defs/isoDate"},
+        "captured_date_display": {"type": ["string", "null"]},
+        "captured_date_approximate": {"type": "boolean"},
+        "subject": {"type": ["string", "null"]},
+        "body_region": {"type": ["string", "null"]},
+        "side": {"type": ["string", "null"]},
+        "patient_description": {"type": "string"},
+        "visible_features": {"type": "array", "items": {"enum": ["visible swelling", "visible redness", "visible bruising", "visible asymmetry", "visible open skin", "other non-diagnostic visible feature"]}},
+        "privacy_review": {"$ref": "#/$defs/privacyReview"},
+        "include_in_report": {"type": "boolean"}
+      },
+      "additionalProperties": true
+    },
+    "warningSigns": {
+      "type": "object",
+      "properties": {
+        "reported": {"type": "array", "items": {"type": "string"}},
+        "explicitly_denied": {"type": "array", "items": {"type": "string"}},
+        "not_assessed": {"type": "array", "items": {"type": "string"}},
+        "action_taken": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "contradiction": {
+      "oneOf": [
+        {"type": "string"},
+        {
+          "type": "object",
+          "required": ["statements", "resolution_status"],
+          "properties": {
+            "statements": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/evidenceItem"}},
+            "resolution_status": {"enum": ["unresolved", "resolved_by_user"]},
+            "resolution_note": {"type": ["string", "null"]}
+          }
+        }
+      ]
+    },
+    "changeLogItem": {
+      "type": "object",
+      "required": ["date", "change", "source_type"],
+      "properties": {
+        "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "change": {"type": "string", "minLength": 1},
+        "source_type": {"$ref": "#/$defs/sourceType"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
